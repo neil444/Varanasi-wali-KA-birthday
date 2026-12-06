@@ -52,23 +52,19 @@
             }
         }
     </script>
-    
-
-<style>
+    <style>
   /* === 1. CORE TV GIRL x OLIVIA RODRIGO PALETTE === */
   :root {
     --bg-deep: #110522;
-    --glass-bg: rgba(26, 11, 48, 0.72);
-    --glass-bg-strong: rgba(36, 15, 68, 0.85);
+    --glass-bg: rgba(24, 10, 44, 0.76);
     --glass-border: rgba(255, 255, 255, 0.26);
     --glass-highlight: rgba(255, 255, 255, 0.42);
-    --tv-pink: #ff2a93;
-    --tv-blue: #2563eb;
+    --tv-pink: #ff66c4;
+    --tv-magenta: #ff2a93;
+    --tv-blue: #7dd3fc;
     --olivia-purple: #a855f7;
     --olivia-lilac: #e9d5ff;
     --text-main: #ffffff;
-    --text-soft: #f5e9ff;
-    --text-muted: #d8b4fe;
   }
 
   * {
@@ -91,7 +87,7 @@
     overflow-x: hidden;
   }
 
-  /* === 2. FLOATING LEGO-BRICK HEARTS BACKGROUND PATTERN === */
+  /* === 2. FLOATING LEGO-BRICK HEARTS BACKGROUND === */
   body::before {
     content: "";
     position: fixed;
@@ -99,11 +95,11 @@
     pointer-events: none;
     z-index: 0;
     opacity: 0.22;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg transform='translate(20,20) scale(1.1)'%3E%3C!-- Lego Heart Pink --%3E%3Crect x='12' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='17.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='24' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='29.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='48' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='53.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='60' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='65.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='0' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='5.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='12' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='17.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='24' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='29.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='36' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='41.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='48' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='53.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='60' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='65.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='72' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='77.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='12' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='17.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='24' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='29.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='36' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='41.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='48' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='53.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='60' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='65.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='24' y='36' width='11' height='11' rx='2' fill='%23a855f7'/%3E%3Ccircle cx='29.5' cy='41.5' r='3' fill='%23d8b4fe'/%3E%3Crect x='36' y='36' width='11' height='11' rx='2' fill='%23a855f7'/%3E%3Ccircle cx='41.5' cy='41.5' r='3' fill='%23d8b4fe'/%3E%3Crect x='48' y='36' width='11' height='11' rx='2' fill='%23a855f7'/%3E%3Ccircle cx='53.5' cy='41.5' r='3' fill='%23d8b4fe'/%3E%3Crect x='36' y='48' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='41.5' cy='53.5' r='3' fill='%23ff70b8'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg transform='translate(20,20) scale(1.1)'%3E%3Crect x='12' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='17.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='24' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='29.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='48' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='53.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='60' y='0' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='65.5' cy='5.5' r='3' fill='%23ff70b8'/%3E%3Crect x='0' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='5.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='12' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='17.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='24' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='29.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='36' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='41.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='48' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='53.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='60' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='65.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='72' y='12' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='77.5' cy='17.5' r='3' fill='%23ff70b8'/%3E%3Crect x='12' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='17.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='24' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='29.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='36' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='41.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='48' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='53.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='60' y='24' width='11' height='11' rx='2' fill='%23c084fc'/%3E%3Ccircle cx='65.5' cy='29.5' r='3' fill='%23e9d5ff'/%3E%3Crect x='24' y='36' width='11' height='11' rx='2' fill='%23a855f7'/%3E%3Ccircle cx='29.5' cy='41.5' r='3' fill='%23d8b4fe'/%3E%3Crect x='36' y='36' width='11' height='11' rx='2' fill='%23a855f7'/%3E%3Ccircle cx='41.5' cy='41.5' r='3' fill='%23d8b4fe'/%3E%3Crect x='48' y='36' width='11' height='11' rx='2' fill='%23a855f7'/%3E%3Ccircle cx='53.5' cy='41.5' r='3' fill='%23d8b4fe'/%3E%3Crect x='36' y='48' width='11' height='11' rx='2' fill='%23ff2a93'/%3E%3Ccircle cx='41.5' cy='53.5' r='3' fill='%23ff70b8'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 150px 150px;
   }
 
-  /* === 3. OLIVIA RODRIGO LYRIC & SYMBOL RIBBON (BOTTOM) === */
+  /* === 3. OLIVIA RODRIGO LYRIC & SYMBOL RIBBON === */
   body::after {
     content: "✦ 🦋  “i'm so in love with you, and i hope you know”  💜  ⋆｡°✩  “she's like a poem i wish i wrote”  🦋 ✦";
     position: fixed;
@@ -113,18 +109,18 @@
     z-index: 40;
     padding: 8px 18px;
     border-radius: 999px;
-    background: rgba(20, 8, 38, 0.78);
+    background: rgba(18, 7, 34, 0.84);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(233, 213, 255, 0.35);
-    color: #f5e9ff;
+    color: #e9d5ff;
     font-size: 12px;
     letter-spacing: 0.04em;
     white-space: nowrap;
     max-width: 92vw;
     overflow: hidden;
     text-overflow: ellipsis;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     pointer-events: none;
   }
 
@@ -134,10 +130,9 @@
     background-color: transparent !important;
   }
 
-  /* === 4. UNIVERSAL APPLE FROSTED GLASS (OVERRIDES ALL LIGHT CARDS) === */
+  /* === 4. UNIVERSAL APPLE FROSTED GLASS CARDS === */
   .card, .polaroid, .letter-box, .love-letter, .envelope, .envelope-wrapper,
   .cake-card, .wish-card, .counter-box, .countdown, .timer-container,
-  .flip-card-front, .flip-card-back,
   [class*="card"], [class*="box"], [class*="envelope"], [class*="counter"], [class*="timer"],
   [class*="bg-white"], [class*="bg-rose"], [class*="bg-pink"], [class*="bg-stone"], [class*="bg-slate"], [class*="bg-gray"] {
     background: var(--glass-bg) !important;
@@ -147,27 +142,96 @@
     border: 1px solid var(--glass-border) !important;
     border-radius: 24px !important;
     box-shadow:
-      0 20px 44px rgba(6, 2, 16, 0.52),
+      0 20px 44px rgba(6, 2, 16, 0.55),
       inset 0 1px 0 var(--glass-highlight) !important;
     color: var(--text-main) !important;
   }
 
-  /* Inner countdown tiles & flip card faces */
+  /* Inner countdown tiles */
   .time-box, .stat-box, .countdown-item, .timer-box, [class*="time-"], [class*="digit"], [class*="unit"] {
     background: rgba(255, 255, 255, 0.10) !important;
-    border: 1px solid rgba(233, 213, 255, 0.32) !important;
+    border: 1px solid rgba(233, 213, 255, 0.34) !important;
     border-radius: 18px !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
   }
 
-  /* === 5. HIGH-CONTRAST TYPOGRAPHY (ZERO FAINT TEXT) === */
-  h1, h2, h3, .title, .highlight {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    text-shadow: 0 2px 18px rgba(255, 42, 147, 0.55), 0 0 8px rgba(168, 85, 247, 0.4) !important;
+  /* === 5. DYNAMIC "REASONS I ADORE YOU" FLIP CARDS === */
+  .flip-card, [class*="flip-card"] {
+    perspective: 1200px !important;
+    cursor: pointer !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 
-  /* Subtle Olivia symbols next to section titles */
+  /* 3D lift & tilt on hover */
+  .flip-card:hover, [class*="flip-card"]:hover {
+    transform: translateY(-8px) scale(1.03) rotate(-1deg) !important;
+  }
+
+  .flip-card-inner, [class*="flip-inner"] {
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    transform-style: preserve-3d !important;
+  }
+
+  /* Front face: frosted midnight glass with subtle glossy sweep */
+  .flip-card-front, [class*="flip-front"] {
+    position: relative;
+    overflow: hidden !important;
+    background: linear-gradient(155deg, rgba(36, 14, 68, 0.85), rgba(20, 10, 42, 0.92)) !important;
+    border: 1.5px solid rgba(125, 211, 252, 0.45) !important;
+    box-shadow:
+      0 14px 32px rgba(5, 1, 14, 0.55),
+      0 0 20px rgba(168, 85, 247, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+
+  /* Shimmering glass glare across front of card on hover */
+  .flip-card-front::after, [class*="flip-front"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .flip-card:hover .flip-card-front::after,
+  [class*="flip-card"]:hover [class*="flip-front"]::after {
+    left: 140%;
+  }
+
+  /* Back face (revealed reason): glowing TV Girl magenta-to-violet gradient */
+  .flip-card-back, [class*="flip-back"] {
+    background: linear-gradient(145deg, rgba(255, 42, 147, 0.34) 0%, rgba(147, 51, 234, 0.42) 55%, rgba(37, 99, 235, 0.34) 100%) !important;
+    border: 1.5px solid rgba(255, 102, 196, 0.75) !important;
+    box-shadow:
+      0 18px 38px rgba(255, 42, 147, 0.35),
+      0 0 26px rgba(168, 85, 247, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  }
+
+  /* Number badge on flip cards (#1, #2, #3...) */
+  .flip-card-front span, .flip-card-front .badge, [class*="flip-front"] [class*="num"], [class*="flip-front"] [class*="circle"] {
+    background: linear-gradient(135deg, #ff2a93, #9333ea) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 0 18px rgba(255, 42, 147, 0.65) !important;
+  }
+
+  /* === 6. HIGH-CONTRAST TV GIRL x OLIVIA TEXT COLORS === */
+  h1, h2, .title {
+    color: var(--tv-pink) !important;
+    -webkit-text-fill-color: var(--tv-pink) !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 42, 147, 0.55) !important;
+  }
+
   h2::before {
     content: "✦ ";
     color: var(--olivia-lilac);
@@ -177,11 +241,30 @@
     font-size: 0.78em;
   }
 
-  p, span, small, li, label, .caption, .subtitle,
-  [class*="text-slate"], [class*="text-gray"], [class*="text-stone"], [class*="text-rose"], [class*="text-pink"] {
-    color: var(--text-soft) !important;
-    -webkit-text-fill-color: var(--text-soft) !important;
-    text-shadow: 0 1px 4px rgba(10, 3, 22, 0.65) !important;
+  h3, h4, .highlight {
+    color: var(--olivia-lilac) !important;
+    -webkit-text-fill-color: var(--olivia-lilac) !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  p, li, .caption, .love-letter, .letter-box p {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9) !important;
+  }
+
+  small, label, .subtitle, [class*="sub"], [class*="hint"], [class*="label"] {
+    color: var(--tv-blue) !important;
+    -webkit-text-fill-color: var(--tv-blue) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95) !important;
+  }
+
+  strong, b, [class*="number"], [class*="count"], .time-box span:first-child {
+    color: #ff85d0 !important;
+    -webkit-text-fill-color: #ff85d0 !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 42, 147, 0.6) !important;
   }
 
   /* Wax seal heart button */
@@ -191,7 +274,7 @@
     box-shadow: 0 0 26px rgba(255, 42, 147, 0.7), 0 8px 20px rgba(0, 0, 0, 0.45) !important;
   }
 
-  /* === 6. BUTTONS & CUSTOMIZE DRAWER READABILITY === */
+  /* === 7. BUTTONS & CUSTOMIZE DRAWER INPUTS === */
   button, .btn, a.button {
     background: linear-gradient(135deg, #ff2a93 0%, #9333ea 100%) !important;
     color: #ffffff !important;
@@ -206,9 +289,8 @@
     box-shadow: 0 10px 28px rgba(255, 42, 147, 0.55) !important;
   }
 
-  /* Keep Customize Drawer & Inputs super clean to edit */
   input, textarea, select {
-    background: rgba(16, 6, 32, 0.85) !important;
+    background: rgba(16, 6, 32, 0.88) !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     border: 1px solid rgba(233, 213, 255, 0.4) !important;
