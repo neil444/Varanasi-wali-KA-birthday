@@ -55,6 +55,80 @@
     
 
     <style>
+        /* === TV GIRL x OLIVIA RODRIGO HYBRID THEME (TOOLBAR VISIBLE) === */
+:root {
+  --bg: #120624 !important;
+  --surface: #1d0a38 !important;
+  --card: #240e45 !important;
+  --primary: #ff1e8a !important;     /* TV Girl hot magenta */
+  --secondary: #9b5cff !important;   /* Olivia Rodrigo GUTS/SOUR electric violet */
+  --accent: #d8b4fe !important;      /* Dreamy lilac highlight */
+  --text: #fdf7ff !important;
+  --muted: #dec8f7 !important;
+}
+
+body {
+  position: relative;
+  background: radial-gradient(circle at 16% 18%, rgba(255, 30, 138, 0.34), transparent 44%),
+              radial-gradient(circle at 84% 24%, rgba(168, 85, 247, 0.36), transparent 48%),
+              radial-gradient(circle at 50% 88%, rgba(30, 98, 255, 0.32), transparent 52%),
+              linear-gradient(145deg, #0d051a 0%, #210b3e 48%, #130b2e 100%) !important;
+  color: #fdf7ff !important;
+}
+
+/* Subtle lo-fi TV Girl film grain & soft vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at center, transparent 58%, rgba(6, 2, 14, 0.58) 100%);
+  box-shadow: inset 0 0 90px rgba(255, 30, 138, 0.12);
+}
+
+section, header, footer, main, .hero, .container {
+  position: relative;
+  z-index: 2;
+  background-color: transparent !important;
+  color: #fdf7ff !important;
+}
+
+/* Violet-and-magenta glass cards with subtle lilac border */
+.card, .polaroid, .letter-box, .love-letter, .flip-card-front, .flip-card-back, [class*="card"], [class*="box"] {
+  background: linear-gradient(150deg, rgba(255, 30, 138, 0.16), rgba(155, 92, 255, 0.22) 55%, rgba(30, 98, 255, 0.18)) !important;
+  border: 1.5px solid rgba(216, 180, 254, 0.55) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px rgba(155, 92, 255, 0.24), 0 0 22px rgba(255, 30, 138, 0.2) !important;
+  color: #fdf7ff !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Magenta-to-lilac-to-violet headings */
+h1, h2, h3, .title, .highlight, span[class*="accent"] {
+  background: linear-gradient(90deg, #ff2a93 0%, #e879f9 48%, #a78bfa 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 26px rgba(216, 180, 254, 0.28);
+}
+
+p, li, label, .caption, .subtitle {
+  color: #f7eaff !important;
+}
+
+/* Pop-punk / romantic gradient buttons */
+button, .btn, a.button {
+  background: linear-gradient(90deg, #ff1e8a 0%, #9333ea 55%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(245, 208, 254, 0.45) !important;
+  box-shadow: 0 6px 22px rgba(255, 30, 138, 0.35), 0 0 16px rgba(147, 51, 234, 0.3) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+button:hover, .btn:hover, a.button:hover {
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 8px 26px rgba(255, 30, 138, 0.5), 0 0 22px rgba(216, 180, 254, 0.45) !important;
+}
         /* === TV GIRL AESTHETIC OVERRIDE (TOOLBAR KEPT VISIBLE) === */
 :root {
   --bg: #0b0618 !important;
