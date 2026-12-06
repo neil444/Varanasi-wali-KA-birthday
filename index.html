@@ -2096,31 +2096,71 @@ MWAHHHHH
     });
   });
 </script>
-  <!-- === HIDE CUSTOMIZE TOOLBAR & GIFT MODE === -->
-<style>
-  [id*="customiz"], [class*="customiz"],
-  [id*="toolbar"], [class*="toolbar"],
-  [id*="editor-panel"], [class*="editor-panel"],
-  [id*="gift-mode"], [class*="gift-mode"],
-  [id*="giftMode"], [class*="giftMode"],
-  [id*="gift_mode"], [class*="gift_mode"],
-  #edit-btn, .edit-btn, .customize-fab {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-</style>
-
+<!-- === FORCE HIDE CUSTOMIZE & GIFT MODE === -->
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Fallback: hide any button, badge, or bar labeled "Customize" or "Gift Mode"
-    document.querySelectorAll('button, a, div, span, label').forEach((el) => {
-      const text = (el.textContent || '').trim();
-      if (/^(⚙|✏️|✨|🎁|👁️?)?\s*(customiz(e|ation)|gift\s*mode|exit\s*gift\s*mode|preview\s*mode)\s*$/i.test(text)) {
-        el.style.setProperty('display', 'none', 'important');
+  function nukeEditorUI() {
+    document.querySelectorAll('button, a, label, [role="button"], div, span').forEach((el) => {
+      const txt = (el.innerText || '').trim().toLowerCase();
+      if (txt.length > 0 && txt.length < 35) {
+        if (txt.includes('gift mode') || txt.includes('customiz') || txt.includes('edit mode')) {
+          const target = el.closest('button, a, label') || el;
+          target.style.setProperty('display', 'none', 'important');
+        }
       }
     });
+  }
+
+  window.addEventListener('load', () => {
+    nukeEditorUI();
+    setTimeout(nukeEditorUI, 500);
+    setTimeout(nukeEditorUI, 1500);
   });
+</script>
+    <!-- === LOCK CUSTOM LETTER PERMANENTLY === -->
+<script>
+  (function () {
+    const myLetter = `My cutest,
+
+HAPPYYY BITHDAYYYYYYY, aaj tumhara birthday finally i have been waiting since so long yaar. You are one more year more being my major issue btw abhi ke liye ur my minor issue but i do have a major crush on u☺️.
+I'm hoping u like this website i made this for u from scratch few advanced things that i didnt know i took from gemini achi hai na.
+Ab tumhare bare me jitna likho utna kam hai but ill try yk I believe that its hard to find the ryt person at the ryt time but im considering myself very lucky that i found youuu. Everything about you makes me go crazy ur smile ur cheeks ur voice ur hair ur photos even ur notifications.
+i assure you that there will be a day we will be together and maybe that will be the "happily ever after" ending to our tragic stories of life. I want my "happily ever after" life to be with you and you only.
+ill never be able to tell you how special you are but i hope we grow old together.
+Here's poem that instantly reminded me of us:
+"How lucky one can be to
+miss someone they can't see.
+Some may say it's bitter
+but to me it's bitter sweet.
+To wish to be together.
+To think about another.
+To wish they were here.
+There's nothing more sincere.
+It means you have
+something worth missing.
+Something worth kissing.
+Something worth waiting.
+Something worth wishing.
+To miss is to love
+and to love there is no
+better feeling.
+To my miss I LOVE YOU and to
+my love i miss you."
+Ya the poet in me would have written smth similar unfortunately not a born poet im but if we ever break up I feel like ill be the greatest poet of all time the kind that trobles students in english cuz no one will be able to interpret the feeligs i have for u.
+I wish you a very happy birthday, im happy that u graced me with your presence in my life.
+Here's to celebrating you today and always
+MWAHHHHH`;
+
+    function applyMyLetter() {
+      const el = document.getElementById('display-letter-body');
+      if (el) el.textContent = myLetter;
+    }
+
+    window.addEventListener('load', () => {
+      applyMyLetter();
+      setTimeout(applyMyLetter, 400);
+      setTimeout(applyMyLetter, 1200);
+    });
+  })();
 </script>
 </body>
     <grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;">
