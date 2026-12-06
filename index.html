@@ -1943,125 +1943,223 @@ Here's to celebrating you today and always.</div>
 </div>
 
 <script>
-  // === 1. TV GIRL x OLIVIA CONFETTI ENGINE ===
-  const cCanvas = document.getElementById('confetti-canvas');
-  const cCtx = cCanvas.getContext('2d');
-  let particles = [];
-  let confettiRunning = false;
-
-  function resizeConfetti() {
-    cCanvas.width = window.innerWidth;
-    cCanvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resizeConfetti);
-  resizeConfetti();
-
-  function launchConfetti(count = 110) {
-    const colors = ['#ff2a93', '#ff66c4', '#a855f7', '#e9d5ff', '#7dd3fc', '#ffffff'];
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * cCanvas.width,
-        y: cCanvas.height * 0.65 + (Math.random() * 60 - 30),
-        vx: (Math.random() - 0.5) * 14,
-        vy: -(Math.random() * 14 + 6),
-        size: Math.random() * 7 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 12,
-        life: 1
-      });
-    }
-
-    const capy = document.getElementById('capybara-confetti');
-    capy.classList.remove('celebrate');
-    void capy.offsetWidth;
-    capy.classList.add('celebrate');
-
-    if (!confettiRunning) {
-      confettiRunning = true;
-      animateConfetti();
-    }
+ <!-- === MIC CANDLE BLOWER + CAPYBARA CONFETTI (FIXED) === -->
+<style>
+  #confetti-canvas {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    pointer-events: none !important;
+    z-index: 9995 !important;
   }
 
-  function animateConfetti() {
-    cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-    particles.forEach((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.28; // gravity
-      p.rot += p.vRot;
-      p.life -= 0.008;
-
-      cCtx.save();
-      cCtx.globalAlpha = Math.max(0, p.life);
-      cCtx.translate(p.x, p.y);
-      cCtx.rotate((p.rot * Math.PI) / 180);
-      cCtx.fillStyle = p.color;
-      cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-      cCtx.restore();
-    });
-
-    particles = particles.filter((p) => p.life > 0 && p.y < cCanvas.height + 20);
-    if (particles.length > 0) {
-      requestAnimationFrame(animateConfetti);
-    } else {
-      confettiRunning = false;
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-    }
+  #mic-blow-pill {
+    position: fixed !important;
+    bottom: 112px !important;
+    right: 18px !important;
+    z-index: 9990 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
-  // === 2. MICROPHONE CANDLE BLOWER ===
-  let micActive = false;
+  #capybara-confetti {
+    position: fixed !important;
+    bottom: 58px !important;
+    left: 16px !important;
+    z-index: 9990 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  }
 
-  async function enableMicBlow() {
-    const btn = document.getElementById('mic-btn');
-    if (micActive) return;
+  #capybara-confetti:hover {
+    transform: translateY(-6px) scale(1.08) rotate(-3deg) !important;
+  }
 
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micActive = true;
-      btn.textContent = '🌬️ Blow into mic!';
+  #capybara-confetti.celebrate {
+    animation: capyBounce 0.55s ease 3 !important;
+  }
 
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const source = audioCtx.createMediaStreamSource(stream);
-      const analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      source.connect(analyser);
+  .capy-tag {
+    margin-top: -6px !important;
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background: rgba(24, 10, 44, 0.92) !important;
+    border: 1px solid rgba(233, 213, 255, 0.55) !important;
+    color: #e9d5ff !important;
+    -webkit-text-fill-color: #e9d5ff !important;
+    white-space: nowrap !important;
+  }
 
-      const data = new Uint8Array(analyser.frequencyBinCount);
+  @keyframes capyBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(6deg) scale(1.1); }
+  }
+</style>
 
-      function detectBlow() {
-        if (!micActive) return;
-        analyser.getByteFrequencyData(data);
+<canvas id="confetti-canvas"></canvas>
 
-        // Measure average volume
-        let sum = 0;
-        for (let i = 0; i < data.length; i++) sum += data[i];
-        const avgVolume = sum / data.length;
+<div id="mic-blow-pill">
+  <button id="mic-btn" type="button" onclick="enableMicBlow()" style="padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
+    🎤 Blow Candles
+  </button>
+</div>
 
-        // Trigger when she blows into the mic
-        if (avgVolume > 55) {
-          micActive = false;
-          stream.getTracks().forEach((t) => t.stop());
-          btn.textContent = '✨ Wish Made!';
+<div id="capybara-confetti" onclick="launchConfetti(90)" title="Tap for confetti!">
+  <svg width="86" height="86" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,12 36,36 64,34" fill="#ff2a93" stroke="#fff" stroke-width="2"/>
+    <circle cx="50" cy="11" r="4.5" fill="#7dd3fc"/>
+    <ellipse cx="58" cy="76" rx="34" ry="26" fill="#a6754f" stroke="#5c3d24" stroke-width="2.5"/>
+    <rect x="26" y="34" width="46" height="34" rx="16" fill="#b8845c" stroke="#5c3d24" stroke-width="2.5"/>
+    <ellipse cx="64" cy="36" rx="5" ry="7" fill="#8c5e3c" stroke="#5c3d24" stroke-width="2"/>
+    <ellipse cx="32" cy="54" rx="10" ry="8" fill="#8c5e3c"/>
+    <circle cx="29" cy="51" r="1.8" fill="#2b190d"/>
+    <circle cx="35" cy="51" r="1.8" fill="#2b190d"/>
+    <path d="M46 47 Q50 44 54 47" stroke="#2b190d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="45" cy="54" rx="4.5" ry="2.5" fill="#ff66c4" opacity="0.75"/>
+    <ellipse cx="42" cy="96" rx="7" ry="5" fill="#8c5e3c" stroke="#5c3d24" stroke-width="2"/>
+    <ellipse cx="72" cy="96" rx="7" ry="5" fill="#8c5e3c" stroke="#5c3d24" stroke-width="2"/>
+    <polygon points="74,64 96,46 102,60" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
+    <line x1="82" y1="57" x2="94" y2="54" stroke="#ff66c4" stroke-width="2.5"/>
+    <circle cx="104" cy="38" r="3.5" fill="#ff2a93"/>
+    <circle cx="112" cy="48" r="3" fill="#7dd3fc"/>
+    <rect x="98" y="28" width="6" height="6" rx="1" fill="#e9d5ff" transform="rotate(25 101 31)"/>
+    <circle cx="109" cy="30" r="2.5" fill="#facc15"/>
+  </svg>
+  <span class="capy-tag">tap for 🎉</span>
+</div>
 
-          // Auto-click all candles/flames on the cake
-          document.querySelectorAll('[class*="candle"], [class*="flame"], .candle, .flame').forEach((el) => {
-            el.click();
-          });
+<script>
+  (function () {
+    const cCanvas = document.getElementById('confetti-canvas');
+    const cCtx = cCanvas.getContext('2d');
+    let particles = [];
+    let confettiRunning = false;
+    let micActive = false;
 
-          // Celebrate with Capybara + Confetti!
-          launchConfetti(150);
-          return;
-        }
-        requestAnimationFrame(detectBlow);
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    window.launchConfetti = function (count = 110) {
+      const colors = ['#ff2a93', '#ff66c4', '#a855f7', '#e9d5ff', '#7dd3fc', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * cCanvas.width,
+          y: cCanvas.height * 0.65 + (Math.random() * 60 - 30),
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(Math.random() * 14 + 6),
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
       }
 
-      detectBlow();
-    } catch (err) {
-      btn.textContent = '🎂 Tap candles instead';
-    }
-  }
-</script>
+      const capy = document.getElementById('capybara-confetti');
+      if (capy) {
+        capy.classList.remove('celebrate');
+        void capy.offsetWidth;
+        capy.classList.add('celebrate');
+      }
 
-</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></html>
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    };
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vRot;
+        p.life -= 0.008;
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+
+      particles = particles.filter((p) => p.life > 0 && p.y < cCanvas.height + 20);
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      }
+    }
+
+    window.enableMicBlow = async function () {
+      const btn = document.getElementById('mic-btn');
+      if (micActive) return;
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micActive = true;
+        btn.textContent = '🌬️ Blow into mic!';
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(stream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        function detectBlow() {
+          if (!micActive) return;
+          analyser.getByteFrequencyData(data);
+
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avgVolume = sum / data.length;
+
+          if (avgVolume > 55) {
+            micActive = false;
+            stream.getTracks().forEach((t) => t.stop());
+            btn.textContent = '✨ Wish Made!';
+
+            document.querySelectorAll('[class*="candle"], [class*="flame"], .candle, .flame').forEach((el) => {
+              el.click();
+            });
+
+            window.launchConfetti(150);
+            return;
+          }
+          requestAnimationFrame(detectBlow);
+        }
+
+        detectBlow();
+      } catch (err) {
+        btn.textContent = '🎂 Tap candles instead';
+      }
+    };
+  })();
+</script>
+</body>
+    <grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;">
+    </grammarly-desktop-integration>
+    </html>
