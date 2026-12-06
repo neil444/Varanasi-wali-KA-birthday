@@ -55,81 +55,102 @@
     
 
     <style>
-        /* === TV GIRL x OLIVIA RODRIGO HYBRID THEME (TOOLBAR VISIBLE) === */
+/* === TV GIRL x OLIVIA RODRIGO — HIGH-CONTRAST GLASS REDESIGN === */
 :root {
-  --bg: #120624 !important;
-  --surface: #1d0a38 !important;
-  --card: #240e45 !important;
-  --primary: #ff1e8a !important;     /* TV Girl hot magenta */
-  --secondary: #9b5cff !important;   /* Olivia Rodrigo GUTS/SOUR electric violet */
-  --accent: #d8b4fe !important;      /* Dreamy lilac highlight */
-  --text: #fdf7ff !important;
-  --muted: #dec8f7 !important;
+  --bg: #0c0418 !important;
+  --surface: #18082e !important;
+  --card: #1c0936 !important;
+  --primary: #ff1e8a !important;
+  --secondary: #9b5cff !important;
+  --accent: #e9d5ff !important;
+  --text: #fff7fe !important;
+  --muted: #e2c9fa !important;
 }
 
 body {
   position: relative;
-  background: radial-gradient(circle at 16% 18%, rgba(255, 30, 138, 0.34), transparent 44%),
-              radial-gradient(circle at 84% 24%, rgba(168, 85, 247, 0.36), transparent 48%),
-              radial-gradient(circle at 50% 88%, rgba(30, 98, 255, 0.32), transparent 52%),
-              linear-gradient(145deg, #0d051a 0%, #210b3e 48%, #130b2e 100%) !important;
-  color: #fdf7ff !important;
+  background: radial-gradient(circle at 14% 16%, rgba(255, 30, 138, 0.38), transparent 42%),
+              radial-gradient(circle at 86% 22%, rgba(168, 85, 247, 0.42), transparent 46%),
+              radial-gradient(circle at 50% 90%, rgba(30, 98, 255, 0.35), transparent 52%),
+              linear-gradient(155deg, #090312 0%, #1d0838 50%, #0e0826 100%) !important;
+  color: #fff7fe !important;
 }
 
-/* Subtle lo-fi TV Girl film grain & soft vignette */
+/* Lo-fi TV Girl vignette & subtle glow */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(circle at center, transparent 58%, rgba(6, 2, 14, 0.58) 100%);
-  box-shadow: inset 0 0 90px rgba(255, 30, 138, 0.12);
+  background: radial-gradient(circle at center, transparent 55%, rgba(5, 1, 12, 0.65) 100%);
+  box-shadow: inset 0 0 110px rgba(255, 30, 138, 0.14);
 }
 
 section, header, footer, main, .hero, .container {
   position: relative;
   z-index: 2;
   background-color: transparent !important;
-  color: #fdf7ff !important;
 }
 
-/* Violet-and-magenta glass cards with subtle lilac border */
-.card, .polaroid, .letter-box, .love-letter, .flip-card-front, .flip-card-back, [class*="card"], [class*="box"] {
-  background: linear-gradient(150deg, rgba(255, 30, 138, 0.16), rgba(155, 92, 255, 0.22) 55%, rgba(30, 98, 255, 0.18)) !important;
-  border: 1.5px solid rgba(216, 180, 254, 0.55) !important;
+/* Deep smoked-plum glass for Cake, Envelope, Counter & all cards */
+.card, .polaroid, .letter-box, .love-letter, .envelope, .envelope-wrapper,
+.cake-card, .wish-card, .counter-box, .countdown, .timer-container,
+[class*="card"], [class*="box"], [class*="envelope"], [class*="counter"], [class*="timer"] {
+  background: linear-gradient(155deg, rgba(28, 10, 52, 0.88) 0%, rgba(44, 14, 78, 0.82) 55%, rgba(22, 16, 58, 0.9) 100%) !important;
+  border: 1.5px solid rgba(232, 121, 249, 0.45) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 45px rgba(5, 1, 14, 0.65),
+              0 0 28px rgba(255, 30, 138, 0.22),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+/* Individual countdown tiles (85 DAYS / 15 HOURS / 56 MINS / 33 SECS) */
+.time-box, .stat-box, .countdown-item, .timer-box, [class*="time-"], [class*="digit"], [class*="unit"] {
+  background: linear-gradient(180deg, rgba(255, 30, 138, 0.16) 0%, rgba(139, 92, 246, 0.22) 100%) !important;
+  border: 1px solid rgba(240, 171, 252, 0.4) !important;
   border-radius: 18px !important;
-  box-shadow: 0 12px 32px rgba(155, 92, 255, 0.24), 0 0 22px rgba(255, 30, 138, 0.2) !important;
-  color: #fdf7ff !important;
-  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(8, 2, 18, 0.45), inset 0 0 14px rgba(255, 30, 138, 0.12) !important;
 }
 
-/* Magenta-to-lilac-to-violet headings */
-h1, h2, h3, .title, .highlight, span[class*="accent"] {
-  background: linear-gradient(90deg, #ff2a93 0%, #e879f9 48%, #a78bfa 100%) !important;
+/* Countdown big numbers */
+.time-box span:first-child, .countdown-item span:first-child, [class*="number"], [class*="count"] {
+  background: linear-gradient(180deg, #ffffff 15%, #ff6ec7 75%, #c084fc 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  text-shadow: 0 0 26px rgba(216, 180, 254, 0.28);
+  filter: drop-shadow(0 0 12px rgba(255, 30, 138, 0.45));
 }
 
-p, li, label, .caption, .subtitle {
-  color: #f7eaff !important;
+/* Headings ("Make a Birthday Wish", "To: MON COEUR") */
+h1, h2, h3, .title, .highlight {
+  background: linear-gradient(90deg, #ff3b9a 0%, #f0abfc 50%, #a78bfa 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 14px rgba(255, 30, 138, 0.35));
 }
 
-/* Pop-punk / romantic gradient buttons */
+/* Subtitles, instructions & labels ("Close your eyes...", "TAP TO BREAK THE SEAL...", "LOVING YOU FOR") */
+p, small, span, label, .caption, .subtitle, [class*="sub"], [class*="hint"], [class*="label"] {
+  color: #f3e4ff !important;
+  text-shadow: 0 1px 6px rgba(10, 3, 22, 0.75) !important;
+}
+
+/* Wax seal heart button on the envelope */
+.wax-seal, .seal, [class*="seal"] {
+  background: radial-gradient(circle at 30% 30%, #ff4da6, #d90467 65%, #701a75 100%) !important;
+  border: 2px solid rgba(253, 230, 255, 0.7) !important;
+  box-shadow: 0 0 24px rgba(255, 30, 138, 0.65), 0 6px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Buttons */
 button, .btn, a.button {
   background: linear-gradient(90deg, #ff1e8a 0%, #9333ea 55%, #4f46e5 100%) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(245, 208, 254, 0.45) !important;
-  box-shadow: 0 6px 22px rgba(255, 30, 138, 0.35), 0 0 16px rgba(147, 51, 234, 0.3) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  border: 1px solid rgba(245, 208, 254, 0.5) !important;
+  box-shadow: 0 6px 22px rgba(255, 30, 138, 0.4) !important;
 }
-
-button:hover, .btn:hover, a.button:hover {
-  transform: translateY(-1px) scale(1.02) !important;
-  box-shadow: 0 8px 26px rgba(255, 30, 138, 0.5), 0 0 22px rgba(216, 180, 254, 0.45) !important;
-}
-    
         /* Base & Dreamy Gradient Background */
         body {
             background: linear-gradient(135deg, #fff5f7 0%, #fffafb 45%, #fce7ec 100%);
