@@ -1153,10 +1153,10 @@
             setInterval(updateTimeCounter, 1000);
         });
     </script>
-    <!-- Floating Lover Boy Player -->
+<!-- Floating Lover Boy Player (Starts at 12s) -->
 <div id="music-pill" style="position: fixed; bottom: 58px; right: 18px; z-index: 50;">
-  <audio id="bg-music" loop>
-    <source src="lover-boy.mp3" type="audio/mpeg">
+  <audio id="bg-music" preload="auto">
+    <source src="lover-boy.mp3#t=12" type="audio/mpeg">
   </audio>
   <button id="music-btn" onclick="toggleMusic()" style="padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
     ▶ Play Lover Boy
@@ -1164,15 +1164,26 @@
 </div>
 
 <script>
+  const bgMusic = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-btn');
+  const START_TIME = 12; // seconds
+
+  // Loop back to 12s when the song ends
+  bgMusic.addEventListener('ended', () => {
+    bgMusic.currentTime = START_TIME;
+    bgMusic.play();
+  });
+
   function toggleMusic() {
-    const audio = document.getElementById('bg-music');
-    const btn = document.getElementById('music-btn');
-    if (audio.paused) {
-      audio.play();
-      btn.textContent = '⏸ Pause';
+    if (bgMusic.paused) {
+      if (bgMusic.currentTime < START_TIME) {
+        bgMusic.currentTime = START_TIME;
+      }
+      bgMusic.play();
+      musicBtn.textContent = '⏸ Pause';
     } else {
-      audio.pause();
-      btn.textContent = '▶ Play Lover Boy';
+      bgMusic.pause();
+      musicBtn.textContent = '▶ Play Lover Boy';
     }
   }
 </script>
