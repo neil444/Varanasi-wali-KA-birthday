@@ -1153,7 +1153,91 @@
             setInterval(updateTimeCounter, 1000);
         });
     </script>
-<!-- Floating Lover Boy Player (Starts at 12s) -->
+<!-- === PASSWORD GATE OVERLAY === -->
+<style>
+  #password-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 42, 147, 0.35), transparent 45%),
+      radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.4), transparent 45%),
+      linear-gradient(155deg, #0d041a 0%, #240b44 50%, #120829 100%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+
+  #password-gate.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .gate-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 36px 28px;
+    text-align: center;
+    background: rgba(24, 10, 44, 0.78);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 26px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .gate-input {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 18px 0 14px;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 14px !important;
+    outline: none;
+  }
+
+  .gate-error {
+    color: #ff66c4 !important;
+    font-size: 13px;
+    min-height: 20px;
+    margin: 8px 0 0;
+  }
+
+  @keyframes gateShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .shake { animation: gateShake 0.3s ease; }
+</style>
+
+<div id="password-gate">
+  <form class="gate-card" id="gate-form" onsubmit="unlockSite(event)">
+    <small style="display: block; margin-bottom: 8px;">✦ PRIVATE BIRTHDAY GIFT ✦</small>
+    <h2 style="margin: 0 0 8px;">Enter Password</h2>
+    <p style="margin: 0; font-size: 14px;">Hint: what I call you 💜</p>
+
+    <input
+      type="password"
+      id="gate-password"
+      class="gate-input"
+      placeholder="Type password..."
+      autocomplete="off"
+      required
+    />
+
+    <button type="submit" style="width: 100%; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer;">
+      Unlock & Enter 🦋
+    </button>
+
+    <p id="gate-error" class="gate-error"></p>
+  </form>
+</div>
+
+<!-- === FLOATING LOVER BOY PLAYER === -->
 <div id="music-pill" style="position: fixed; bottom: 58px; right: 18px; z-index: 50;">
   <audio id="bg-music" preload="auto">
     <source src="lover-boy.mp3#t=12" type="audio/mpeg">
@@ -1164,9 +1248,45 @@
 </div>
 
 <script>
+  // CHANGE YOUR PASSWORD HERE (keep it lowercase; capitalization won't matter when she types)
+  const SECRET_PASSWORD = "THE DAY GOD CREATED THE MOST PEACEFUL BEAUTIFUL PERSON ON EARTH N THE UNIVERSE";
+  const START_TIME = 16; // seconds
+
   const bgMusic = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-btn');
-  const START_TIME = 12; // seconds
+  const gate = document.getElementById('password-gate');
+  const gateCard = document.getElementById('gate-form');
+  const passInput = document.getElementById('gate-password');
+  const errorMsg = document.getElementById('gate-error');
+
+  // Lock page scrolling until unlocked
+  document.body.style.overflow = 'hidden';
+
+  function unlockSite(e) {
+    e.preventDefault();
+    const entered = passInput.value.trim().toLowerCase();
+
+    if (entered === SECRET_PASSWORD.toLowerCase()) {
+      // 1. Start Lover Boy immediately at 0:12
+      if (bgMusic.currentTime < START_TIME) {
+        bgMusic.currentTime = START_TIME;
+      }
+      bgMusic.play().then(() => {
+        musicBtn.textContent = '⏸ Pause';
+      }).catch(() => {});
+
+      // 2. Fade out the lock screen & enable scrolling
+      gate.classList.add('unlocked');
+      document.body.style.overflow = '';
+    } else {
+      errorMsg.textContent = "Not quite, try again! 💔";
+      gateCard.classList.remove('shake');
+      void gateCard.offsetWidth; // restart animation
+      gateCard.classList.add('shake');
+      passInput.value = '';
+      passInput.focus();
+    }
+  }
 
   // Loop back to 12s when the song ends
   bgMusic.addEventListener('ended', () => {
@@ -1174,6 +1294,7 @@
     bgMusic.play();
   });
 
+  // Manual play/pause button
   function toggleMusic() {
     if (bgMusic.paused) {
       if (bgMusic.currentTime < START_TIME) {
