@@ -1842,108 +1842,7 @@ Here's to celebrating you today and always.</div>
     }
   }
 </script>
-<!-- === MIC CANDLE BLOWER + CAPYBARA CONFETTI === -->
-<style>
-  #mic-blow-pill {
-    position: fixed;
-    bottom: 108px;
-    right: 18px;
-    z-index: 50;
-  }
-
-  #capybara-confetti {
-    position: fixed;
-    bottom: 54px;
-    left: 16px;
-    z-index: 50;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
-  }
-
-  #capybara-confetti:hover {
-    transform: translateY(-6px) scale(1.08) rotate(-3deg);
-  }
-
-  #capybara-confetti.celebrate {
-    animation: capyBounce 0.6s ease 3;
-  }
-
-  .capy-tag {
-    margin-top: -6px;
-    padding: 3px 9px;
-    font-size: 10px;
-    font-weight: 700;
-    border-radius: 999px;
-    background: rgba(24, 10, 44, 0.88);
-    border: 1px solid rgba(233, 213, 255, 0.45);
-    color: #e9d5ff !important;
-    -webkit-text-fill-color: #e9d5ff !important;
-    white-space: nowrap;
-  }
-
-  @keyframes capyBounce {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-16px) rotate(6deg) scale(1.1); }
-  }
-
-  #confetti-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-  }
-</style>
-
-<canvas id="confetti-canvas"></canvas>
-
-<!-- Mic Button -->
-<div id="mic-blow-pill">
-  <button id="mic-btn" onclick="enableMicBlow()" style="padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
-    🎤 Blow Candles
-  </button>
-</div>
-
-<!-- Cute Capybara Holding Confetti Popper -->
-<div id="capybara-confetti" onclick="launchConfetti(80)" title="Tap me for confetti!">
-  <svg width="86" height="86" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-    <!-- Party Hat -->
-    <polygon points="50,12 36,36 64,34" fill="#ff2a93" stroke="#fff" stroke-width="2"/>
-    <circle cx="50" cy="11" r="4.5" fill="#7dd3fc"/>
-    <!-- Body -->
-    <ellipse cx="58" cy="76" rx="34" ry="26" fill="#a6754f" stroke="#5c3d24" stroke-width="2.5"/>
-    <!-- Head -->
-    <rect x="26" y="34" width="46" height="34" rx="16" fill="#b8845c" stroke="#5c3d24" stroke-width="2.5"/>
-    <!-- Ears -->
-    <ellipse cx="64" cy="36" rx="5" ry="7" fill="#8c5e3c" stroke="#5c3d24" stroke-width="2"/>
-    <!-- Snout -->
-    <ellipse cx="32" cy="54" rx="10" ry="8" fill="#8c5e3c"/>
-    <circle cx="29" cy="51" r="1.8" fill="#2b190d"/>
-    <circle cx="35" cy="51" r="1.8" fill="#2b190d"/>
-    <!-- Chill Capybara Eye -->
-    <path d="M46 47 Q50 44 54 47" stroke="#2b190d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <!-- Blush -->
-    <ellipse cx="45" cy="54" rx="4.5" ry="2.5" fill="#ff66c4" opacity="0.7"/>
-    <!-- Paws -->
-    <ellipse cx="42" cy="96" rx="7" ry="5" fill="#8c5e3c" stroke="#5c3d24" stroke-width="2"/>
-    <ellipse cx="72" cy="96" rx="7" ry="5" fill="#8c5e3c" stroke="#5c3d24" stroke-width="2"/>
-    <!-- Confetti Popper Cone in Paw -->
-    <polygon points="74,64 96,46 102,60" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
-    <line x1="82" y1="57" x2="94" y2="54" stroke="#ff66c4" stroke-width="2.5"/>
-    <!-- Confetti Sparks Bursting Out -->
-    <circle cx="104" cy="38" r="3.5" fill="#ff2a93"/>
-    <circle cx="112" cy="48" r="3" fill="#7dd3fc"/>
-    <rect x="98" y="28" width="6" height="6" rx="1" fill="#e9d5ff" transform="rotate(25 101 31)"/>
-    <circle cx="109" cy="30" r="2.5" fill="#facc15"/>
-  </svg>
-  <span class="capy-tag">tap for 🎉</span>
-</div>
-
-<script>
- <!-- === MIC CANDLE BLOWER + CAPYBARA CONFETTI (FIXED) === -->
+<!-- === MIC CANDLE BLOWER + CAPYBARA CONFETTI (V2) === -->
 <style>
   #confetti-canvas {
     position: fixed !important;
@@ -1951,7 +1850,7 @@ Here's to celebrating you today and always.</div>
     width: 100vw !important;
     height: 100vh !important;
     pointer-events: none !important;
-    z-index: 9995 !important;
+    z-index: 9998 !important;
   }
 
   #mic-blow-pill {
@@ -1959,9 +1858,7 @@ Here's to celebrating you today and always.</div>
     bottom: 112px !important;
     right: 18px !important;
     z-index: 9990 !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 
   #capybara-confetti {
@@ -1970,24 +1867,25 @@ Here's to celebrating you today and always.</div>
     left: 16px !important;
     z-index: 9990 !important;
     cursor: pointer !important;
+    pointer-events: auto !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    visibility: visible !important;
-    opacity: 1 !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transition: transform 0.25s ease !important;
     filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
   }
 
-  #capybara-confetti:hover {
-    transform: translateY(-6px) scale(1.08) rotate(-3deg) !important;
+  #capybara-confetti:active {
+    transform: scale(0.92) !important;
   }
 
   #capybara-confetti.celebrate {
-    animation: capyBounce 0.55s ease 3 !important;
+    animation: capyBounce 0.5s ease 3 !important;
   }
 
   .capy-tag {
@@ -2012,12 +1910,12 @@ Here's to celebrating you today and always.</div>
 <canvas id="confetti-canvas"></canvas>
 
 <div id="mic-blow-pill">
-  <button id="mic-btn" type="button" onclick="enableMicBlow()" style="padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
+  <button id="mic-btn" type="button" style="padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
     🎤 Blow Candles
   </button>
 </div>
 
-<div id="capybara-confetti" onclick="launchConfetti(90)" title="Tap for confetti!">
+<div id="capybara-confetti" title="Tap for confetti!">
   <svg width="86" height="86" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <polygon points="50,12 36,36 64,34" fill="#ff2a93" stroke="#fff" stroke-width="2"/>
     <circle cx="50" cy="11" r="4.5" fill="#7dd3fc"/>
@@ -2042,9 +1940,11 @@ Here's to celebrating you today and always.</div>
 </div>
 
 <script>
-  (function () {
+  document.addEventListener('DOMContentLoaded', () => {
     const cCanvas = document.getElementById('confetti-canvas');
     const cCtx = cCanvas.getContext('2d');
+    const capy = document.getElementById('capybara-confetti');
+    const micBtn = document.getElementById('mic-btn');
     let particles = [];
     let confettiRunning = false;
     let micActive = false;
@@ -2056,7 +1956,7 @@ Here's to celebrating you today and always.</div>
     window.addEventListener('resize', resizeConfetti);
     resizeConfetti();
 
-    window.launchConfetti = function (count = 110) {
+    function launchConfetti(count = 110) {
       const colors = ['#ff2a93', '#ff66c4', '#a855f7', '#e9d5ff', '#7dd3fc', '#ffffff'];
       for (let i = 0; i < count; i++) {
         particles.push({
@@ -2072,18 +1972,15 @@ Here's to celebrating you today and always.</div>
         });
       }
 
-      const capy = document.getElementById('capybara-confetti');
-      if (capy) {
-        capy.classList.remove('celebrate');
-        void capy.offsetWidth;
-        capy.classList.add('celebrate');
-      }
+      capy.classList.remove('celebrate');
+      void capy.offsetWidth;
+      capy.classList.add('celebrate');
 
       if (!confettiRunning) {
         confettiRunning = true;
         animateConfetti();
       }
-    };
+    }
 
     function animateConfetti() {
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
@@ -2112,16 +2009,27 @@ Here's to celebrating you today and always.</div>
       }
     }
 
-    window.enableMicBlow = async function () {
-      const btn = document.getElementById('mic-btn');
+    // Bind Capybara tap directly
+    capy.addEventListener('click', () => launchConfetti(100));
+
+    // Bind Mic Blow button directly
+    micBtn.addEventListener('click', async () => {
       if (micActive) return;
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        micBtn.textContent = '🎂 Tap candles instead';
+        return;
+      }
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         micActive = true;
-        btn.textContent = '🌬️ Blow into mic!';
+        micBtn.textContent = '🌬️ Blow now!';
 
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+
         const source = audioCtx.createMediaStreamSource(stream);
         const analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
@@ -2133,20 +2041,23 @@ Here's to celebrating you today and always.</div>
           if (!micActive) return;
           analyser.getByteFrequencyData(data);
 
-          let sum = 0;
-          for (let i = 0; i < data.length; i++) sum += data[i];
-          const avgVolume = sum / data.length;
+          // Focus on low frequencies (wind/blowing)
+          let lowSum = 0;
+          for (let i = 0; i < 20; i++) lowSum += data[i];
+          const lowAvg = lowSum / 20;
 
-          if (avgVolume > 55) {
+          if (lowAvg > 35) {
             micActive = false;
             stream.getTracks().forEach((t) => t.stop());
-            btn.textContent = '✨ Wish Made!';
+            micBtn.textContent = '✨ Wish Made!';
 
-            document.querySelectorAll('[class*="candle"], [class*="flame"], .candle, .flame').forEach((el) => {
-              el.click();
+            // Click any candle/flame elements OR any button mentioning blow/candle
+            document.querySelectorAll('[class*="candle"], [class*="flame"], .candle, .flame').forEach((el) => el.click());
+            document.querySelectorAll('button').forEach((b) => {
+              if (b !== micBtn && /blow|candle|wish/i.test(b.textContent)) b.click();
             });
 
-            window.launchConfetti(150);
+            launchConfetti(160);
             return;
           }
           requestAnimationFrame(detectBlow);
@@ -2154,10 +2065,10 @@ Here's to celebrating you today and always.</div>
 
         detectBlow();
       } catch (err) {
-        btn.textContent = '🎂 Tap candles instead';
+        micBtn.textContent = '🎤 Allow Mic / Tap Cake';
       }
-    };
-  })();
+    });
+  });
 </script>
 </body>
     <grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;">
