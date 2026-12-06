@@ -55,101 +55,56 @@
     
 
     <style>
-/* === TV GIRL x OLIVIA RODRIGO — HIGH-CONTRAST GLASS REDESIGN === */
-:root {
-  --bg: #0c0418 !important;
-  --surface: #18082e !important;
-  --card: #1c0936 !important;
-  --primary: #ff1e8a !important;
-  --secondary: #9b5cff !important;
-  --accent: #e9d5ff !important;
-  --text: #fff7fe !important;
-  --muted: #e2c9fa !important;
-}
-
+/* === APPLE FROSTED GLASS — TV GIRL x OLIVIA RODRIGO === */
 body {
-  position: relative;
-  background: radial-gradient(circle at 14% 16%, rgba(255, 30, 138, 0.38), transparent 42%),
-              radial-gradient(circle at 86% 22%, rgba(168, 85, 247, 0.42), transparent 46%),
-              radial-gradient(circle at 50% 90%, rgba(30, 98, 255, 0.35), transparent 52%),
-              linear-gradient(155deg, #090312 0%, #1d0838 50%, #0e0826 100%) !important;
-  color: #fff7fe !important;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 30, 138, 0.28), transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.34), transparent 46%),
+    radial-gradient(circle at 50% 88%, rgba(59, 130, 246, 0.24), transparent 52%),
+    linear-gradient(155deg, #1b0734 0%, #34105c 52%, #190933 100%) !important;
+  color: #ffffff !important;
 }
 
-/* Lo-fi TV Girl vignette & subtle glow */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(circle at center, transparent 55%, rgba(5, 1, 12, 0.65) 100%);
-  box-shadow: inset 0 0 110px rgba(255, 30, 138, 0.14);
-}
-
-section, header, footer, main, .hero, .container {
-  position: relative;
-  z-index: 2;
-  background-color: transparent !important;
-}
-
-/* Deep smoked-plum glass for Cake, Envelope, Counter & all cards */
+/* Frosted Apple glass cards, envelope & flip cards */
 .card, .polaroid, .letter-box, .love-letter, .envelope, .envelope-wrapper,
 .cake-card, .wish-card, .counter-box, .countdown, .timer-container,
-[class*="card"], [class*="box"], [class*="envelope"], [class*="counter"], [class*="timer"] {
-  background: linear-gradient(155deg, rgba(28, 10, 52, 0.88) 0%, rgba(44, 14, 78, 0.82) 55%, rgba(22, 16, 58, 0.9) 100%) !important;
-  border: 1.5px solid rgba(232, 121, 249, 0.45) !important;
+.flip-card, .flip-card-front, .flip-card-back,
+[class*="card"], [class*="box"], [class*="envelope"], [class*="counter"], [class*="timer"], [class*="flip"] {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
   border-radius: 24px !important;
-  box-shadow: 0 18px 45px rgba(5, 1, 14, 0.65),
-              0 0 28px rgba(255, 30, 138, 0.22),
-              inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow:
+    0 20px 45px rgba(10, 2, 24, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
 }
 
-/* Individual countdown tiles (85 DAYS / 15 HOURS / 56 MINS / 33 SECS) */
-.time-box, .stat-box, .countdown-item, .timer-box, [class*="time-"], [class*="digit"], [class*="unit"] {
-  background: linear-gradient(180deg, rgba(255, 30, 138, 0.16) 0%, rgba(139, 92, 246, 0.22) 100%) !important;
-  border: 1px solid rgba(240, 171, 252, 0.4) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 20px rgba(8, 2, 18, 0.45), inset 0 0 14px rgba(255, 30, 138, 0.12) !important;
-}
-
-/* Countdown big numbers */
-.time-box span:first-child, .countdown-item span:first-child, [class*="number"], [class*="count"] {
-  background: linear-gradient(180deg, #ffffff 15%, #ff6ec7 75%, #c084fc 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 12px rgba(255, 30, 138, 0.45));
-}
-
-/* Headings ("Make a Birthday Wish", "To: MON COEUR") */
+/* Crisp high-contrast text on glass */
 h1, h2, h3, .title, .highlight {
-  background: linear-gradient(90deg, #ff3b9a 0%, #f0abfc 50%, #a78bfa 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 2px 14px rgba(255, 30, 138, 0.35));
-}
-
-/* Subtitles, instructions & labels ("Close your eyes...", "TAP TO BREAK THE SEAL...", "LOVING YOU FOR") */
-p, small, span, label, .caption, .subtitle, [class*="sub"], [class*="hint"], [class*="label"] {
-  color: #f3e4ff !important;
-  text-shadow: 0 1px 6px rgba(10, 3, 22, 0.75) !important;
-}
-
-/* Wax seal heart button on the envelope */
-.wax-seal, .seal, [class*="seal"] {
-  background: radial-gradient(circle at 30% 30%, #ff4da6, #d90467 65%, #701a75 100%) !important;
-  border: 2px solid rgba(253, 230, 255, 0.7) !important;
-  box-shadow: 0 0 24px rgba(255, 30, 138, 0.65), 0 6px 16px rgba(0, 0, 0, 0.5) !important;
-}
-
-/* Buttons */
-button, .btn, a.button {
-  background: linear-gradient(90deg, #ff1e8a 0%, #9333ea 55%, #4f46e5 100%) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(245, 208, 254, 0.5) !important;
-  box-shadow: 0 6px 22px rgba(255, 30, 138, 0.4) !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 2px 18px rgba(255, 30, 138, 0.45) !important;
+}
+
+p, small, span, label, .caption, .subtitle, [class*="sub"], [class*="hint"], [class*="label"] {
+  color: rgba(255, 248, 255, 0.92) !important;
+  text-shadow: 0 1px 4px rgba(12, 3, 26, 0.55) !important;
+}
+
+/* Glowing berry-magenta wax seal */
+.wax-seal, .seal, [class*="seal"] {
+  background: linear-gradient(145deg, #ff2a93, #c01068) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 8px 24px rgba(255, 30, 138, 0.55) !important;
+}
+
+/* Tactile glass buttons */
+button, .btn, a.button {
+  background: linear-gradient(135deg, rgba(255, 30, 138, 0.88), rgba(147, 51, 234, 0.88)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(20, 5, 40, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
 }
         /* Base & Dreamy Gradient Background */
         body {
