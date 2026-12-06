@@ -53,6 +53,19 @@
         }
     </script>
     <style>
+        /* === FIX DARK LOVE LETTER & CARD BODY TEXT === */
+.love-letter, .love-letter *,
+.letter-box, .letter-box *,
+[class*="letter"], [class*="letter"] *,
+[id*="letter"], [id*="letter"] *,
+[class*="message"], [class*="message"] *,
+[class*="card"] div, [class*="card"] p,
+[class*="text-gray"], [class*="text-slate"], [class*="text-stone"],
+[class*="text-zinc"], [class*="text-neutral"], [class*="text-black"] {
+  color: #fff7fd !important;
+  -webkit-text-fill-color: #fff7fd !important;
+  text-shadow: 0 1px 6px rgba(10, 3, 22, 0.85) !important;
+}
   /* === 1. CORE TV GIRL x OLIVIA RODRIGO PALETTE === */
   :root {
     --bg-deep: #110522;
